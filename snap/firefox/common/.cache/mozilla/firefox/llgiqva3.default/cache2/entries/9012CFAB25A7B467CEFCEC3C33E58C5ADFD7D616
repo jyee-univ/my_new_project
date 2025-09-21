@@ -1,0 +1,408 @@
+$(document).ready(function(){
+
+    var url = window.location.hostname;
+    var path = document.location.pathname;
+
+    if(path == '/course/view.php'){
+        getCsmsCode();
+
+
+    }
+
+
+});
+
+
+function getCsmsCode(){
+    var lang = $("html").attr('lang');
+    console.log(lang)
+    var btnLabel = "Î†àÏΩîÎçî";
+    if(lang == "en"){
+        btnLabel = "Lecoder";
+    }
+    $.ajax({
+        url: "/local/csmsmedia/apis/getCMCode.php",
+        //data: data,
+        dataType : "json",
+        async: true,
+        success: function(data){
+           
+            if(data.code == 100){
+                var btnExists = $(".buttons .course-edit").length;
+                if(btnExists){
+                    var btnExtVodLink = $(".buttons .course-edit").clone();
+                    $(".buttons .course-edit").before(btnExtVodLink);
+                    $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                    $(btnExtVodLink).find('form').attr('target','_blank');
+                    $(btnExtVodLink).find('.btn-default').css('margin-right','6px');
+                    $(btnExtVodLink).find('.btn-default').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 12px #e61e61");
+                    $(btnExtVodLink).find('.btn-default').val(btnLabel);                    
+                    switch(window.location.hostname){
+                        case "medilms.yonsei.ac.kr":
+                        case "medlms.chungbuk.ac.kr":
+                            $("body.coursemos-layout-course .course-buttons .buttons").css('width','150px');
+                        break;
+                        default:
+
+                        break;
+                    }
+
+
+
+                }else{
+                    switch(window.location.hostname){
+                        case "plms.postech.ac.kr":
+                        case "csms39.moodler.kr":
+                        case "lms.chungbuk.ac.kr":
+                        case "learn.hoseo.ac.kr":
+                        case "smart.wsu.ac.kr":   
+                        case "lms.wsi.ac.kr":
+                        case "ecampus.climate.ac.kr":
+                        case "sgulms.songgok.ac.kr":
+                            var btnExtVodLink = "<div class='btn-leecoder'><a ><div class='btn btn-default'>" + btnLabel + "</div></a> </div>";
+                            btnExtVodLink = $.parseHTML(btnExtVodLink);
+        
+                            $(".share-button").before(btnExtVodLink);
+                            $(btnExtVodLink).find('a').attr('href','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                            $(btnExtVodLink).find('a').attr('target','_blank');
+                            //$(btnExtVodLink).find('.btn-default').css('margin-right','6px');
+                            $(btnExtVodLink).find('.btn-default').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                            $(btnExtVodLink).find('.btn-default').val(btnLabel);
+        
+                            $(btnExtVodLink).find('.btn-default').css('border-radius','50%');
+                            $(btnExtVodLink).find('.btn-default').css('font-size','11px');
+                            $(btnExtVodLink).find('.btn-default').css('color','white');
+                            $(btnExtVodLink).find('.btn-default').css('border','0px');
+                            $(btnExtVodLink).find('.btn-default').css('padding','32px 10px 10px');
+                            $(btnExtVodLink).find('.btn-default').css('width','52px');
+                            $(btnExtVodLink).find('.btn-default').css('height','52px');
+                            $(btnExtVodLink).find('.btn-default').css('margin-bottom','4px');
+                            $(btnExtVodLink).find('.btn-default').css('margin-bottom','4px');
+                        break;
+                        case "slms.sungshin.ac.kr":
+                        case "www.learnus.org":
+                        case "ys.learnus.org":
+                        case "ecampus.sejong.ac.kr":
+                        case "lms.kaywon.ac.kr":
+                        case "lms.snue.ac.kr":
+                        case "eclass2.dongguk.edu":
+                        case "eclass.hywoman.ac.kr":
+                            var btnExtVodLink = $(".course-header-container .course-edit").clone();
+                            $(".course-header-container .course-edit").after(btnExtVodLink);
+                            $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                            $(btnExtVodLink).find('form').attr('target','_blank');
+                            $(btnExtVodLink).find('.btn-secondary').css('margin-right','');
+                            $(btnExtVodLink).find('.btn-secondary').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                            $(btnExtVodLink).find('.btn-secondary').css('bottom', "120px");
+                            $(btnExtVodLink).find('.btn-secondary').css('font-size', "9px");
+                            $(btnExtVodLink).find('.btn-secondary').val(btnLabel);
+                            $(btnExtVodLink).find('.btn-secondary').html(btnLabel);
+                            $(".course-edit").css('float','right');
+                            $(".course-edit").css('margin-left','6px');
+                            setTimeout(function(){
+
+                                $(".course-edit").each(function(){
+                                    //var title = $(this).find('.btn-secondary').attr('title');
+                                    var html = $(this).find('.btn-secondary').html();
+                                    $(this).find('.btn-secondary').attr('title', html);
+                                    $(this).find('.btn-secondary').attr('data-original-title', html);
+                                    
+                                    console.log(html)
+                                });
+
+                            }, 500);
+
+
+                        break;
+                        case "pnucm35.moodler.kr":                       
+                            var btnExtVodLink = $(".course-header-container .course-edit").clone();
+                            $(".course-header-container .course-edit").after(btnExtVodLink);
+                            $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                            $(btnExtVodLink).find('form').attr('target','_blank');
+                            $(btnExtVodLink).find('.btn-secondary').css('margin-right','');
+                            $(btnExtVodLink).find('.btn-secondary').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                            $(btnExtVodLink).find('.btn-secondary').css('bottom', "139px");
+                            $(btnExtVodLink).find('.btn-secondary').css('font-size', "9px");
+                            $(btnExtVodLink).find('.btn-secondary').val(btnLabel);
+                            $(btnExtVodLink).find('.btn-secondary').html(btnLabel);
+                            $(".course-edit").css('float','right');
+                            $(".course-edit").css('margin-left','6px');
+                        break;
+                        case "eclass.yeonsung.ac.kr":
+                            var btnExtVodLink = $(".course-header-container .course-edit").clone();
+                            $(".course-header-container .course-edit").after(btnExtVodLink);
+                            $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                            $(btnExtVodLink).find('form').attr('target','_blank');
+                            $(btnExtVodLink).find('.btn-secondary').css('margin-right','');
+                            $(btnExtVodLink).find('.btn-secondary').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                            $(btnExtVodLink).find('.btn-secondary').css('bottom', "210px");
+                            $(btnExtVodLink).find('.btn-secondary').css('font-size', "9px");
+                            $(btnExtVodLink).find('.btn-secondary').val(btnLabel);
+                            $(btnExtVodLink).find('.btn-secondary').html(btnLabel);
+                            $(".course-edit").css('float','right');
+                            $(".course-edit").css('margin-left','6px');
+                        break;
+
+                    }
+                    if(window.location.hostname.includes('korchamhrd.net')){ // ÎåÄÌïúÏÉÅÍ≥µÌöåÏùòÏÜå Ï≤òÎ¶¨
+                        var btnExtVodLink = $(".course-header-container .course-edit").clone();
+                        $(".course-header-container .course-edit").after(btnExtVodLink);
+                        $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                        $(btnExtVodLink).find('form').attr('target','_blank');
+                        $(btnExtVodLink).find('.btn-secondary').css('margin-right','');
+                        $(btnExtVodLink).find('.btn-secondary').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                        $(btnExtVodLink).find('.btn-secondary').css('bottom', "139px");
+                        $(btnExtVodLink).find('.btn-secondary').css('font-size', "9px");
+                        $(btnExtVodLink).find('.btn-secondary').val(btnLabel);
+                        $(btnExtVodLink).find('.btn-secondary').html(btnLabel);
+                        $(".course-edit").css('float','right');
+                        $(".course-edit").css('margin-left','6px');                        
+                    }
+
+                }
+
+
+            }
+
+
+        }		  
+      });	
+
+}        \Q  x\Q£Æ   20250919050651-8l?Q  ƒ◊◊{	V   https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/js/addExtBtn.js      R(  $(document).ready(function(){
+
+    var url = window.location.hostname;
+    var path = document.location.pathname;
+
+    if(path == '/course/view.php'){
+        getCsmsCode();
+
+
+    }
+
+
+});
+
+
+function getCsmsCode(){
+    var lang = $("html").attr('lang');
+    console.log(lang)
+    var btnLabel = "Î†àÏΩîÎçî";
+    if(lang == "en"){
+        btnLabel = "Lecoder";
+    }
+    $.ajax({
+        url: "/local/csmsmedia/apis/getCMCode.php",
+        //data: data,
+        dataType : "json",
+        async: true,
+        success: function(data){
+           
+            if(data.code == 100){
+                var btnExists = $(".buttons .course-edit").length;
+                if(btnExists){
+                    var btnExtVodLink = $(".buttons .course-edit").clone();
+                    $(".buttons .course-edit").before(btnExtVodLink);
+                    $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                    $(btnExtVodLink).find('form').attr('target','_blank');
+                    $(btnExtVodLink).find('.btn-default').css('margin-right','6px');
+                    $(btnExtVodLink).find('.btn-default').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 12px #e61e61");
+                    $(btnExtVodLink).find('.btn-default').val(btnLabel);                    
+                    switch(window.location.hostname){
+                        case "medilms.yonsei.ac.kr":
+                        case "medlms.chungbuk.ac.kr":
+                            $("body.coursemos-layout-course .course-buttons .buttons").css('width','150px');
+                        break;
+                        default:
+
+                        break;
+                    }
+
+
+
+                }else{
+                    switch(window.location.hostname){
+                        case "plms.postech.ac.kr":
+                        case "csms39.moodler.kr":
+                        case "lms.chungbuk.ac.kr":
+                        case "learn.hoseo.ac.kr":
+                        case "smart.wsu.ac.kr":   
+                        case "lms.wsi.ac.kr":
+                        case "ecampus.climate.ac.kr":
+                        case "sgulms.songgok.ac.kr":
+                            var btnExtVodLink = "<div class='btn-leecoder'><a ><div class='btn btn-default'>" + btnLabel + "</div></a> </div>";
+                            btnExtVodLink = $.parseHTML(btnExtVodLink);
+        
+                            $(".share-button").before(btnExtVodLink);
+                            $(btnExtVodLink).find('a').attr('href','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                            $(btnExtVodLink).find('a').attr('target','_blank');
+                            //$(btnExtVodLink).find('.btn-default').css('margin-right','6px');
+                            $(btnExtVodLink).find('.btn-default').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                            $(btnExtVodLink).find('.btn-default').val(btnLabel);
+        
+                            $(btnExtVodLink).find('.btn-default').css('border-radius','50%');
+                            $(btnExtVodLink).find('.btn-default').css('font-size','11px');
+                            $(btnExtVodLink).find('.btn-default').css('color','white');
+                            $(btnExtVodLink).find('.btn-default').css('border','0px');
+                            $(btnExtVodLink).find('.btn-default').css('padding','32px 10px 10px');
+                            $(btnExtVodLink).find('.btn-default').css('width','52px');
+                            $(btnExtVodLink).find('.btn-default').css('height','52px');
+                            $(btnExtVodLink).find('.btn-default').css('margin-bottom','4px');
+                            $(btnExtVodLink).find('.btn-default').css('margin-bottom','4px');
+                        break;
+                        case "slms.sungshin.ac.kr":
+                        case "www.learnus.org":
+                        case "ys.learnus.org":
+                        case "ecampus.sejong.ac.kr":
+                        case "lms.kaywon.ac.kr":
+                        case "lms.snue.ac.kr":
+                        case "eclass2.dongguk.edu":
+                        case "eclass.hywoman.ac.kr":
+                            var btnExtVodLink = $(".course-header-container .course-edit").clone();
+                            $(".course-header-container .course-edit").after(btnExtVodLink);
+                            $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                            $(btnExtVodLink).find('form').attr('target','_blank');
+                            $(btnExtVodLink).find('.btn-secondary').css('margin-right','');
+                            $(btnExtVodLink).find('.btn-secondary').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                            $(btnExtVodLink).find('.btn-secondary').css('bottom', "120px");
+                            $(btnExtVodLink).find('.btn-secondary').css('font-size', "9px");
+                            $(btnExtVodLink).find('.btn-secondary').val(btnLabel);
+                            $(btnExtVodLink).find('.btn-secondary').html(btnLabel);
+                            $(".course-edit").css('float','right');
+                            $(".course-edit").css('margin-left','6px');
+                            setTimeout(function(){
+
+                                $(".course-edit").each(function(){
+                                    //var title = $(this).find('.btn-secondary').attr('title');
+                                    var html = $(this).find('.btn-secondary').html();
+                                    $(this).find('.btn-secondary').attr('title', html);
+                                    $(this).find('.btn-secondary').attr('data-original-title', html);
+                                    
+                                    console.log(html)
+                                });
+
+                            }, 500);
+
+
+                        break;
+                        case "pnucm35.moodler.kr":                       
+                            var btnExtVodLink = $(".course-header-container .course-edit").clone();
+                            $(".course-header-container .course-edit").after(btnExtVodLink);
+                            $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                            $(btnExtVodLink).find('form').attr('target','_blank');
+                            $(btnExtVodLink).find('.btn-secondary').css('margin-right','');
+                            $(btnExtVodLink).find('.btn-secondary').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                            $(btnExtVodLink).find('.btn-secondary').css('bottom', "139px");
+                            $(btnExtVodLink).find('.btn-secondary').css('font-size', "9px");
+                            $(btnExtVodLink).find('.btn-secondary').val(btnLabel);
+                            $(btnExtVodLink).find('.btn-secondary').html(btnLabel);
+                            $(".course-edit").css('float','right');
+                            $(".course-edit").css('margin-left','6px');
+                        break;
+                        case "eclass.yeonsung.ac.kr":
+                            var btnExtVodLink = $(".course-header-container .course-edit").clone();
+                            $(".course-header-container .course-edit").after(btnExtVodLink);
+                            $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                            $(btnExtVodLink).find('form').attr('target','_blank');
+                            $(btnExtVodLink).find('.btn-secondary').css('margin-right','');
+                            $(btnExtVodLink).find('.btn-secondary').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                            $(btnExtVodLink).find('.btn-secondary').css('bottom', "210px");
+                            $(btnExtVodLink).find('.btn-secondary').css('font-size', "9px");
+                            $(btnExtVodLink).find('.btn-secondary').val(btnLabel);
+                            $(btnExtVodLink).find('.btn-secondary').html(btnLabel);
+                            $(".course-edit").css('float','right');
+                            $(".course-edit").css('margin-left','6px');
+                        break;
+
+                    }
+                    if(window.location.hostname.includes('korchamhrd.net')){ // ÎåÄÌïúÏÉÅÍ≥µÌöåÏùòÏÜå Ï≤òÎ¶¨
+                        var btnExtVodLink = $(".course-header-container .course-edit").clone();
+                        $(".course-header-container .course-edit").after(btnExtVodLink);
+                        $(btnExtVodLink).find('form').attr('action','https://lecoder.kr/ko/launcher/?from=' + data.org_code);
+                        $(btnExtVodLink).find('form').attr('target','_blank');
+                        $(btnExtVodLink).find('.btn-secondary').css('margin-right','');
+                        $(btnExtVodLink).find('.btn-secondary').css('background', "url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61");
+                        $(btnExtVodLink).find('.btn-secondary').css('bottom', "139px");
+                        $(btnExtVodLink).find('.btn-secondary').css('font-size', "9px");
+                        $(btnExtVodLink).find('.btn-secondary').val(btnLabel);
+                        $(btnExtVodLink).find('.btn-secondary').html(btnLabel);
+                        $(".course-edit").css('float','right');
+                        $(".course-edit").css('margin-left','6px');                        
+                    }
+
+                }
+
+
+            }
+
+
+        }		  
+      });	
+
+}”ò¿Ÿg   f        ∏OÄ      document   ¢Ñ
+      ready      ¯2áâ      window     0+QA      location   î(~      hostname   ":k      path   –®4O      pathname   cΩ‚v      /course/view.php   XÓ      getCsmsCode	    +~,      lang
+   ‘„X      html   A¢Ωê      attr   ˛Q1      console    =X˚      log    ÛÙ¨      btnLabel   ÁH„      ∏TœT≥     ;¬u‰      Lecoder    æd»ê      ajax   q Æõ#      /local/csmsmedia/apis/getCMCode.php    DoÄw      dataType   …©\9      success    6ó(Å      data   ähc)      code   Ü0Â	      btnExists      Ÿ„‡z      .buttons .course-edit      9E£,      btnExtVodLink      ±4çÆ      clone      çÕ”O      before     *g“€      form   	‡Ï      action     ≈òÓˆ%      https://lecoder.kr/ko/launcher/?from=       !–ß      org_code    9“◊^      _blank!     {¡Á      .btn-default"   >ü      css#    \M~      margin-right$   ¨ÿ˜*      6px%    ù,é
+      background&     ‰ÇÌ|      url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 12px #e61e61'   &⁄õ      val(    ∫’÷      medilms.yonsei.ac.kr)   ¨°√      medlms.chungbuk.ac.kr*      ÿ©ç5      body.coursemos-layout-course .course-buttons .buttons+      ÎƒJ˚      width,      5g      150px-      Ài6      plms.postech.ac.kr.     “Kª      csms39.moodler.kr/      ∏%7      lms.chungbuk.ac.kr0     0◊d¥      learn.hoseo.ac.kr1      uØú±      smart.wsu.ac.kr2    µ
+œÌ      lms.wsi.ac.kr3      h˜˙F      ecampus.climate.ac.kr4      ≤•ƒc      sgulms.songgok.ac.kr5   Ì'k;      <div class='btn-leecoder'><a ><div class='btn btn-default'>6    Ø”„„      </div></a> </div>7      ¿Aﬂ<	      parseHTML8      ÿ^H      .share-button9      ª©`X      href:   Ò€t|      url('https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/src/btn_play.png') no-repeat center 11px #e61e61;   €Îß$      border-radius<      ZŸØˇ      50%=    ~ a	      font-size>      h◊ü      11px?   Ï
+ó      color@      §Ω      whiteA      πÛp·      borderB     l∆T´      0pxC    /·´B      paddingD    U˛√›      32px 10px 10pxE     ≠µç»      52pxF   ∑…≈      heightG     ’î,9      margin-bottomH      =Ew      4pxI    ÿéßR      slms.sungshin.ac.krJ    H«ëP      www.learnus.orgK    öG√œ      ys.learnus.orgL     óú∑z      ecampus.sejong.ac.krM   \˜]      lms.kaywon.ac.krN   Ô¥õö      lms.snue.ac.krO     ﬁx„      eclass2.dongguk.eduP    ∑ÀgŸ      eclass.hywoman.ac.krQ   0V4%      .course-header-container .course-editR      ç≥T      afterS      c«óΩ      .btn-secondaryT     @»ˇ~      bottomU     ∫>ü˚      120pxV      èw      9pxW    g¬      .course-editX   [œ      floatY       ë∏.      rightZ      Ú(:…      margin-left[    3AtŸ
+      setTimeout\     RœÆâ      each]   “E      title^      â      data-original-title_    ò„%Ü      pnucm35.moodler.kr`     æë£L      139pxa      ŸM°	      eclass.yeonsung.ac.krb      s¡àú      210pxc      ?OΩ      korchamhrd.nete     ¥ÊÜÍ      getCsmsCode/success/<f      ˝y∆´      getCsmsCode/success/</<      á  Ô%,â                                                                                                         ≥Oåc           ê              	    P                                                
+  s                 Ì    Ø¬0∞IÙ$KEÆ˙ö         Ì         á&’™ç!´!   `   °™T`   $                         ﬂ   æ    æ   u ÊL   Èo   y ‰ßeˇˇˇˇP
+ˇˇˇ˙PDÄ  ™PÄÄÄÑ   ˘…Ü-Ñ   L                 
+        æ   L   L   –   ‰æ   L   L   –  ‰¡     ú   ô   æ    y  ‰ô
+   ß@`î `î@`î 	`?PÄÄÄ¯   Ê˝ö„¯   ü                         æ       u ÊL   È   u –   ‰æ   ÊL   È¡   y ‰   —   ‰¡      ú   ô	   	   —   ‰ô	   æ   ÊL
+   È;      >      >   >   o   >   y ‰ß `P	P(`ˇˇˇ¸P$`+`î 	`ê@`%	J
+	*	&	JP4Ä  õPƒ  ˙Øtœƒ  Ö                ∑      ø  L   dút  ô   æ       u L   –   ‰¡   ú¥  ô   æ       u ÊL   Èu  –  ‰æ       u ÊL   È¡  y ‰æ    ¡  u ÊL   È   u ÊL	   È
+      ø  L   (y ‰æ    ¡  u ÊL   È   u ÊL	   È      y ‰æ    ¡  u ÊL   È   u ÊL   È      y ‰æ    ¡  u ÊL   È   u ÊL   È      y ‰æ    ¡  u ÊL   È   u ÊL   Èƒ   y ‰æ   L   L   Ê   °    ô3   Ê   °   ô4   ¢2   ô4   æ       u ÊL   È      y ‰õ   ô8   õ   ô8   õü  ô8   æ   L   L   Ê   °0  ô<   Ê   °  ô=   Ê    °  ô>   Ê!   °˝   ô?   Ê"   °Ï   ô@   Ê#   °€   ôA   Ê$   °    ôB   Ê%   °π   ôC   Ê&   °~  ôD   Ê'   °m  ôE   Ê(   °\  ôF   Ê)   °K  ôG   Ê*   °:  ôH   Ê+   °)  ôI   Ê,   °  ôJ   Ê-   °  ôK   Ê.   °  ôL   Ê/   °  ôM   ¢ 	  ôM   0   ƒ   (1   (–  ‰æ   ÊL2   È¡  u –  ‰æ    3   u ÊL   È¡  y ‰æ    ¡  u ÊL   È4   u ÊL	   È5      ø  L   (y ‰æ    ¡  u ÊL   È4   u ÊL	   È      y ‰æ    ¡  u ÊL   È   u ÊL   È   6   y ‰æ    ¡  u ÊL   È   u ÊL   Èƒ   y ‰æ    ¡  u ÊL   È   u ÊL   È7   8   y ‰æ    ¡  u ÊL   È   u ÊL   È9   :   y ‰æ    ¡  u ÊL   È   u ÊL   È;   <   y ‰æ    ¡  u ÊL   È   u ÊL   È=   >   y ‰æ    ¡  u ÊL   È   u ÊL   È?   @   y ‰æ    ¡  u ÊL   È   u ÊL   È   A   y ‰æ    ¡  u ÊL   È   u ÊL   ÈB   A   y ‰æ    ¡  u ÊL   È   u ÊL   ÈC   D   y ‰æ    ¡  u ÊL   È   u ÊL   ÈC   D   y ‰õJ  ô¶   æ    E   u ÊL   Èu  –  ‰æ    E   u ÊLF   È¡  y ‰æ    ¡  u ÊL   È   u ÊL	   È
+      ø  L   (y ‰æ    ¡  u ÊL   È   u ÊL	   È      y ‰æ    ¡  u ÊL   ÈG   u ÊL   È   H   y ‰æ    ¡  u ÊL   ÈG   u ÊL   È   6   y ‰æ    ¡  u ÊL   ÈG   u ÊL   ÈI   J   y ‰æ    ¡  u ÊL   ÈG   u ÊL   È9   K   y ‰æ    ¡  u ÊL   ÈG   u ÊL   Èƒ   y ‰æ    ¡  u ÊL   ÈG   u ÊLL   Èƒ   y ‰æ    M   u ÊL   ÈN   O   y ‰æ    M   u ÊL   ÈP      y ‰æQ    oR   Ùy ‰õ'  ôÎ   æ    E   u ÊL   Èu  –  ‰æ    E   u ÊLF   È¡  y ‰æ    ¡  u ÊL   È   u ÊL	   È
+      ø  L   (y ‰æ    ¡  u ÊL   È   u ÊL	   È      y ‰æ    ¡  u ÊL   ÈG   u ÊL   È   H   y ‰æ    ¡  u ÊL   ÈG   u ÊL   È   6   y ‰æ    ¡  u ÊL   ÈG   u ÊL   ÈI   S   y ‰æ    ¡  u ÊL   ÈG   u ÊL   È9   K   y ‰æ    ¡  u ÊL   ÈG   u ÊL   Èƒ   y ‰æ    ¡  u ÊL   ÈG   u ÊLL   Èƒ   y ‰æ    M   u ÊL   ÈN   O   y ‰æ    M   u ÊL   ÈP      y ‰õ  ô-  æ    E   u ÊL   Èu  –  ‰æ    E   u ÊLF   È¡  y ‰æ    ¡  u ÊL   È   u ÊL	   È
+      ø  L   (y ‰æ    ¡  u ÊL   È   u ÊL	   È      y ‰æ    ¡  u ÊL   ÈG   u ÊL   È   H   y ‰æ    ¡  u ÊL   ÈG   u ÊL   È   6   y ‰æ    ¡  u ÊL   ÈG   u ÊL   ÈI   T   y ‰æ    ¡  u ÊL   ÈG   u ÊL   È9   K   y ‰æ    ¡  u ÊL   ÈG   u ÊL   Èƒ   y ‰æ    ¡  u ÊL   ÈG   u ÊLL   Èƒ   y ‰æ    M   u ÊL   ÈN   O   y ‰æ    M   u ÊL   ÈP      y ‰õ   ôo  æ   L   L   ÊLU   ÈV   u ú  ôu  æ    E   u ÊL   Èu  –  ‰æ    E   u ÊLF   È¡  y ‰æ    ¡  u ÊL   È   u ÊL	   È
+      ø  L   (y ‰æ    ¡  u ÊL   È   u ÊL	   È      y ‰æ    ¡  u ÊL   ÈG   u ÊL   È   H   y ‰æ    ¡  u ÊL   ÈG   u ÊL   È   6   y ‰æ    ¡  u ÊL   ÈG   u ÊL   ÈI   S   y ‰æ    ¡  u ÊL   ÈG   u ÊL   È9   K   y ‰æ    ¡  u ÊL   ÈG   u ÊL   Èƒ   y ‰æ    ¡  u ÊL   ÈG   u ÊLL   Èƒ   y ‰æ    M   u ÊL   ÈN   O   y ‰æ    M   u ÊL   ÈP      y ‰ô∑  ß@`ï !`P-`.)`P
+P(`P
+!ˇˇˇ˘P$`ˇˇˇˇPP*	ˇˇˇ»P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPP
+ˇˇˇ¸P$`ª `Pî :P$`@`î0 `ˇˇÕ 1`@ë `ˇˇˇˆPH%`P
+ˇˇˇ˘P$`ˇˇˇˇPP*	ˇˇˇ P$`ˇˇˇˇPPî 
+PD)`ˇˇˇˇPPî P$`ˇˇˇˇPP
+ˇˇˇ¸PD,`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$` 1`P
+*P(`P
+0ˇˇˇ˙P$`ˇˇˇˇPP*	ˇˇˇ»P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPP
+ˇˇˇ¸P$`ˇˇˇˇPP
+ˇˇˇ˚P$`Pî P$`Pî P$`5UCJ'PDX` 1`P
+*P(`P
+0ˇˇˇ˙P$`ˇˇˇˇPP*	ˇˇˇ»P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPP
+ˇˇˇ¸P$`ˇˇˇˇPP
+ˇˇˇ˚P$`Pî P$`Pî P$` 1`P
+*P(`P
+0ˇˇˇ˙P$`ˇˇˇˇPP*	ˇˇˇ»P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPP
+ˇˇˇ¸P$`ˇˇˇˇPP
+ˇˇˇ˚P$`Pî P$`Pî P$`Jw`õ P--`P
+*P(`P
+0ˇˇˇ˙P$`ˇˇˇˇPP*	ˇˇˇ»P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPPî P$`ˇˇˇˇPP
+ˇˇˇ¸P$`ˇˇˇˇPP
+ˇˇˇ˚P$`Pî P$`Pî PIÄ  å	PÄT   ÿl$T                             æ       u ÊL   Èo   y ‰ß@!`P
+ˇˇˇ˚PDPÄ  µO∏`  ¶                        „–  ‰æ    ¡  u ÊL   È   u ÊL   Èu  –   ‰æ    ¡  u ÊL   È   u ÊL   È   ¡   y ‰æ    ¡  u ÊL   È   u ÊL   È   ¡   y ‰æ   ÊL	   È¡   y ‰ßF0`ˇˇˇˇPP
+P(%`ˇˇˇˇPP%ˇˇˇÚP$%`ˇˇˇˇPP3ˇˇˇ‰PD%`ˇˇˇ¸P$!P3ıÿ  `$  í   S  
+    ]  ^        `$  W  \    p  `  $          í             ø     !  "  #  $  %  &  '        (  )  *  +  ,  -  .  /  0  1  2  3  4  I  J  K  L  M  N  O  P  _  a  5  6  7  8  a  9  :  ;  <  =  >  ?  @  A  B  C  D  E  F  G  H  Q  R  S  v   T  U  V  
+  W  X  Y  Z  [    p`  b  ”   c    `$  
+    	        ó        @  Ì  ¸          p    `                  `  p$         pˇXÑÅ                 y                f                 W           
+      e            
+   f        ùH©¿      R(      R(                     π      π                 Ä“   R(  æ   R(                   @(    @(                1  ä  )  ä  f   0            u  i  m  i  h   @           5°›ÑYaE»É;∞ˇB      hœ•Ihœ•IH©Îh“î       O^partitionKey=%28https%2Cinha.ac.kr%29,:https://s3.ap-northeast-2.amazonaws.com/code.coursemos.co.kr/csmsmedia/js/addExtBtn.js strongly-framed 1 security-info FnhllAKWRHGAlo+ESXykKAAAAAAAAAAAwAAAAAAAAEaphjojH6pBabDSgSnsfLHeAAAAAgAAAAAAAAAAAAAAAAAAAAEAOQFmCjImkVxP+7sgiYWmMt8FvcOXmlQiTNWFiWlrbpbqgwAAAAAAAAhKMIIIRjCCBy6gAwIBAgIQB49yy5jQxoaQ6mtzmhcCDDANBgkqhkiG9w0BAQsFADA8MQswCQYDVQQGEwJVUzEPMA0GA1UEChMGQW1hem9uMRwwGgYDVQQDExNBbWF6b24gUlNBIDIwNDggTTAxMB4XDTI1MDUxMjAwMDAwMFoXDTI2MDQxNTIzNTk1OVowLDEqMCgGA1UEAwwhKi5zMy5hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlyRFcUAA/0F15bNrwad1X9Wu/dR7HqTLjLjCry89S/7/Q16/qmJ28X76kLuthbazh7n/HC+6w41Qj+zjxIAA/+tO29nXCrJpMTpyjijAOPHgK+QHz/3NlVispMSRa/JYtBoZLUdZIfSMr+F6qPy/cO6f35y0WJJWWPwTlu+u0a4rhah2aeso9tu5Y0wUGb+Abj2m1VgVMUTGaS5BeQSNRWYj19vHnZiAjHXkLi3Ta8xYlKheK2cTasGzFP9CusMPBd6Pz9MNbzlcqR0l6Eq5feQ+hfP+C1pwh3pquQ82HCidbCe2mjeXVWdDmqijpv7G9AKbLKbqVYzTFKJD/r54BQIDAQABo4IFUjCCBU4wHwYDVR0jBBgwFoAUgbgOY4qJEhjl+js7UJWf5uWQE4UwHQYDVR0OBBYEFEi7j1BbWtizttkPJYVDFHwgm7NTMIICfwYDVR0RBIICdjCCAnKCISouczMuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYIfczMuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYIhKi5zMy1hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tgh9zMy1hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tgisqLnMzLmR1YWxzdGFjay5hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tgilzMy5kdWFsc3RhY2suYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYISKi5zMy5hbWF6b25hd3MuY29tgikqLnMzLWNvbnRyb2wuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYInczMtY29udHJvbC5hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tgjMqLnMzLWNvbnRyb2wuZHVhbHN0YWNrLmFwLW5vcnRoZWFzdC0yLmFtYXpvbmF3cy5jb22CMXMzLWNvbnRyb2wuZHVhbHN0YWNrLmFwLW5vcnRoZWFzdC0yLmFtYXpvbmF3cy5jb22CLSouczMtYWNjZXNzcG9pbnQuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYI3Ki5zMy1hY2Nlc3Nwb2ludC5kdWFsc3RhY2suYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYIsKi5zMy1kZXByZWNhdGVkLmFwLW5vcnRoZWFzdC0yLmFtYXpvbmF3cy5jb22CKnMzLWRlcHJlY2F0ZWQuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbTATBgNVHSAEDDAKMAgGBmeBDAECATAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMDsGA1UdHwQ0MDIwMKAuoCyGKmh0dHA6Ly9jcmwucjJtMDEuYW1hem9udHJ1c3QuY29tL3IybTAxLmNybDB1BggrBgEFBQcBAQRpMGcwLQYIKwYBBQUHMAGGIWh0dHA6Ly9vY3NwLnIybTAxLmFtYXpvbnRydXN0LmNvbTA2BggrBgEFBQcwAoYqaHR0cDovL2NydC5yMm0wMS5hbWF6b250cnVzdC5jb20vcjJtMDEuY2VyMAwGA1UdEwEB/wQCMAAwggGBBgorBgEEAdZ5AgQCBIIBcQSCAW0BawB3AA5XlLzzrqk+MxssmQez95Dfm8I9cTIl3SGpJaxhxU4hAAABlsWw6n4AAAQDAEgwRgIhAPlhWa6ka000DSxOeC45PfGuQqcbNbcpa2Fnj6eZkhYdAiEAiChJcSlrXsQco46zyE6lX5U9mYN9zpjC8+qmUk0VkpMAdwBkEcRspBLsp4kcogIuALyrTygH1B41J6vq/tUDyX3N8AAAAZbFsOq6AAAEAwBIMEYCIQDuv6e5gEISLcnbjnw5iqNxGEs1zIwuz38cMZ2cijkwXQIhALgzxFhbG6wMaFm8kO4yEHofK9mG6PhfiayWdG/w8Z0aAHcASZybad4dfOz8Nt7Nh2SmuFuvCoeAGdFVUvvp6ynd+MMAAAGWxbDqygAABAMASDBGAiEAluyuLAkd2lnSHwV+GWY10qexThAB5ctYUC2+UIPjqooCIQDg5JoLHrgcAku5dZd/bZx3lSC4LbQcdz0tcOdzfJqg9TANBgkqhkiG9w0BAQsFAAOCAQEANwyLvgCIo2NY5+w+MhHGqESoQ08otWOhmok9vIUgOJPZhfrHtTWwKDA5KfyOCXFS/l2Poy7687n2FrwoZxFqHGDv4bOXCOR7R46ts0JXYkFxNbjcI6SKmO0A46PHZvhDAZ0pHqhmHUJDhiXFS634U69gWy2F022h+w+FIKCY3W3oD+V005uYMZKq1xJO7oalQGgchPztOuauFmlMTnZhybWAsVwrEpVglPS4baN5uVJ6KK7JL24ZseH7nzNOq8KxDLF5H7f77DtSDBsmXlGQmUH0cglAmappqOVxk4anuW2MXByzZOCfri8a102jCSruJdWfmhWGvJaPCwiooP3CPxMBAAQAAAAAAAEBAAAFAAAADm1sa2VtNzY4eDI1NTE5AAAADlJTQS1QU1MtU0hBMjU2AANmCjImkVxP+7sgiYWmMt8FvcOXmlQiTNWFiWlrbpbqgwAAAAAAAAhKMIIIRjCCBy6gAwIBAgIQB49yy5jQxoaQ6mtzmhcCDDANBgkqhkiG9w0BAQsFADA8MQswCQYDVQQGEwJVUzEPMA0GA1UEChMGQW1hem9uMRwwGgYDVQQDExNBbWF6b24gUlNBIDIwNDggTTAxMB4XDTI1MDUxMjAwMDAwMFoXDTI2MDQxNTIzNTk1OVowLDEqMCgGA1UEAwwhKi5zMy5hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlyRFcUAA/0F15bNrwad1X9Wu/dR7HqTLjLjCry89S/7/Q16/qmJ28X76kLuthbazh7n/HC+6w41Qj+zjxIAA/+tO29nXCrJpMTpyjijAOPHgK+QHz/3NlVispMSRa/JYtBoZLUdZIfSMr+F6qPy/cO6f35y0WJJWWPwTlu+u0a4rhah2aeso9tu5Y0wUGb+Abj2m1VgVMUTGaS5BeQSNRWYj19vHnZiAjHXkLi3Ta8xYlKheK2cTasGzFP9CusMPBd6Pz9MNbzlcqR0l6Eq5feQ+hfP+C1pwh3pquQ82HCidbCe2mjeXVWdDmqijpv7G9AKbLKbqVYzTFKJD/r54BQIDAQABo4IFUjCCBU4wHwYDVR0jBBgwFoAUgbgOY4qJEhjl+js7UJWf5uWQE4UwHQYDVR0OBBYEFEi7j1BbWtizttkPJYVDFHwgm7NTMIICfwYDVR0RBIICdjCCAnKCISouczMuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYIfczMuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYIhKi5zMy1hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tgh9zMy1hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tgisqLnMzLmR1YWxzdGFjay5hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tgilzMy5kdWFsc3RhY2suYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYISKi5zMy5hbWF6b25hd3MuY29tgikqLnMzLWNvbnRyb2wuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYInczMtY29udHJvbC5hcC1ub3J0aGVhc3QtMi5hbWF6b25hd3MuY29tgjMqLnMzLWNvbnRyb2wuZHVhbHN0YWNrLmFwLW5vcnRoZWFzdC0yLmFtYXpvbmF3cy5jb22CMXMzLWNvbnRyb2wuZHVhbHN0YWNrLmFwLW5vcnRoZWFzdC0yLmFtYXpvbmF3cy5jb22CLSouczMtYWNjZXNzcG9pbnQuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYI3Ki5zMy1hY2Nlc3Nwb2ludC5kdWFsc3RhY2suYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbYIsKi5zMy1kZXByZWNhdGVkLmFwLW5vcnRoZWFzdC0yLmFtYXpvbmF3cy5jb22CKnMzLWRlcHJlY2F0ZWQuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbTATBgNVHSAEDDAKMAgGBmeBDAECATAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMDsGA1UdHwQ0MDIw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 request-method GET response-head HTTP/1.1 200 OK
+ETag: "02c88f0fd8324435e2d547f7d298f012"
+x-amz-server-side-encryption: AES256
+Accept-Ranges: bytes
+Content-Type: application/javascript
+Content-Length: 10322
+x-amz-id-2: iRMYJxufZQrMoZ2PCJauk3/RP8RZfVei080BfToPQygx8VEp2U6Bk3VtiSkVLoDOaRJUb0bbGMOTnFi/END2Uh4sfCWz9X1+7ehi98Edfr0=
+x-amz-request-id: W743EE9C2WEK9NAX
+Date: Sat, 20 Sep 2025 09:26:02 GMT
+Last-Modified: Wed, 20 Aug 2025 01:32:58 GMT
+Server: AmazonS3
+ original-response-headers x-amz-id-2: Xfuy+Cy3SC8CzwYRhLmJOfX2DpbCaTRsDQvbQYeHymjXEopY9lKFZYNCEwiJYLVmShQAyEALHJA=
+x-amz-request-id: ESHAPRA7KS64BSHF
+Date: Wed, 17 Sep 2025 02:33:09 GMT
+Last-Modified: Wed, 20 Aug 2025 01:32:58 GMT
+ETag: "02c88f0fd8324435e2d547f7d298f012"
+x-amz-server-side-encryption: AES256
+Accept-Ranges: bytes
+Content-Type: application/javascript
+Content-Length: 10322
+Server: AmazonS3
+ ctid 2 uncompressed-len 0 net-response-time-onstart 410 net-response-time-onstop 410 alt-data 1;10322,javascript/moz-script-bytecode-20250919050651-8l alt-data-from-child 1   y≈

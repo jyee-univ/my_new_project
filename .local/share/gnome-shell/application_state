@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<application-state>
+  <context id="">
+    <application id="org.gnome.seahorse.Application.desktop" score="4.6566128730773926e-10" last-seen="1757995627"/>
+    <application id="org.gnome.Nautilus.desktop" score="0" last-seen="1758438814"/>
+    <application id="org.gnome.Settings.desktop" score="0.0083313062787055969" last-seen="1758395984"/>
+    <application id="snap-store_snap-store.desktop" score="1.4210854715202004e-14" last-seen="1757996704"/>
+    <application id="firefox_firefox.desktop" score="18789.559277263896" last-seen="1758439134"/>
+    <application id="libreoffice-impress.desktop" score="0.000701904296875" last-seen="1758195802"/>
+    <application id="libreoffice-startcenter.desktop" score="0" last-seen="1758194834"/>
+    <application id="org.gnome.Terminal.desktop" score="1492.3925951206779" last-seen="1758439206"/>
+    <application id="gnome-initial-setup.desktop" score="1.4210854715202004e-13" last-seen="1757953501"/>
+    <application id="code_code.desktop" score="0.00084054470062255859" last-seen="1758073721"/>
+    <application id="update-manager.desktop" score="2.8421709430404007e-14" last-seen="1757954686"/>
+    <application id="org.gnome.TextEditor.desktop" score="0" last-seen="1758436120"/>
+  </context>
+</application-state>

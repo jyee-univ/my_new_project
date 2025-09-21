@@ -1,0 +1,8 @@
+2025-09-17 10:34:15.929 [info] update#setState idle
+2025-09-17 10:34:18.604 [info] Extension host with pid 11108 exited with code: 0, signal: unknown.
+2025-09-17 10:34:18.609 [error] [UtilityProcess id: 2, type: fileWatcher, pid: 11084]: crashed with code 15 and reason 'killed'
+2025-09-17 10:34:45.767 [info] update#setState checking for updates
+2025-09-17 10:34:45.770 [info] update#setState idle
+2025-09-17 11:34:45.771 [info] update#setState checking for updates
+2025-09-17 11:34:45.771 [info] update#setState idle
+2025-09-17 13:12:57.230 [warning] No ptyHost heartbeat after 6 seconds

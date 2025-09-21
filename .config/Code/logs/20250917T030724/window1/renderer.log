@@ -1,0 +1,6 @@
+2025-09-17 03:07:26.165 [info] ChatSessionStore: Migrating 0 chat sessions from storage service to file system
+2025-09-17 03:07:26.399 [info] Started local extension host with pid 6039.
+2025-09-17 03:07:26.469 [info] Started initializing default profile extensions in extensions installation folder. file:///home/jyee/.vscode/extensions
+2025-09-17 03:07:26.639 [info] Completed initializing default profile extensions in extensions installation folder. file:///home/jyee/.vscode/extensions
+2025-09-17 03:07:27.633 [info] Settings Sync: Account status changed from uninitialized to unavailable
+2025-09-17 03:07:29.642 [info] [perf] Render performance baseline is 27ms

@@ -1,0 +1,39 @@
+# ---------------------------
+# Ubuntu 20.04 + ROS Noetic Dockerfile
+# ---------------------------
+
+FROM ubuntu:20.04
+
+# 비대화형 설치 및 시간대 자동 설정
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Seoul
+
+# 필수 패키지 설치 및 시간대 설정
+RUN apt update && apt upgrade -y && \
+    apt install -y curl gnupg2 lsb-release sudo build-essential tzdata x11-apps python3-pip && \
+    ln -sf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+# ROS Noetic 저장소 추가 (덮어쓰기)
+RUN sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list' && \
+    curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.key | apt-key add -
+
+# ROS Noetic 및 패키지 관리 툴 설치
+RUN apt update && \
+    apt install -y ros-noetic-desktop-full python3-rosdep python3-rosinstall \
+                   python3-rosinstall-generator python3-wstool build-essential
+
+# rosdep 초기화
+RUN rosdep init || true
+RUN rosdep update
+
+# ROS 환경 설정
+RUN echo "source /opt/ros/noetic/setup.bash" >> /root/.bashrc
+ENV ROS_DISTRO=noetic
+ENV ROS_WS=/root/catkin_ws
+
+# 작업 디렉토리 생성
+RUN mkdir -p $ROS_WS/src
+WORKDIR $ROS_WS
+
+# 기본 명령어
+CMD ["bash"]

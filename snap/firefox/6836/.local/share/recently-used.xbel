@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xbel version="1.0"
+      xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks"
+      xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info"
+>
+  <bookmark href="file:///home/jyee/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C/gpg" added="2025-09-16T03:14:29.716982Z" modified="2025-09-16T03:14:29.716993Z" visited="2025-09-16T03:14:29.716985Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="application/octet-stream"/>
+        <bookmark:applications>
+          <bookmark:application name="Firefox" exec="&apos;firefox_firefox %u&apos;" modified="2025-09-16T03:14:29.716988Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/jyee/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C/hw1.pdf" added="2025-09-17T04:14:20.295151Z" modified="2025-09-17T04:14:20.295162Z" visited="2025-09-17T04:14:20.295153Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="application/pdf"/>
+        <bookmark:applications>
+          <bookmark:application name="Firefox" exec="&apos;firefox_firefox %u&apos;" modified="2025-09-17T04:14:20.295157Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/jyee/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C/LIMO_Start_Manual.pptx" added="2025-09-18T11:27:09.524001Z" modified="2025-09-18T11:27:09.524034Z" visited="2025-09-18T11:27:09.524003Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="application/vnd.openxmlformats-officedocument.presentationml.presentation"/>
+        <bookmark:applications>
+          <bookmark:application name="Firefox" exec="&apos;firefox_firefox %u&apos;" modified="2025-09-18T11:27:09.524029Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/jyee/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C/%5BWeGo%5D%20LIMO%20%EA%B5%90%EC%9E%AC.pdf" added="2025-09-18T11:27:14.560407Z" modified="2025-09-18T11:27:14.560423Z" visited="2025-09-18T11:27:14.560409Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="application/pdf"/>
+        <bookmark:applications>
+          <bookmark:application name="Firefox" exec="&apos;firefox_firefox %u&apos;" modified="2025-09-18T11:27:14.560413Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/jyee/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C/%EA%B3%BC%EC%A0%9C-1.pdf" added="2025-09-20T09:27:02.364183Z" modified="2025-09-20T09:27:02.364191Z" visited="2025-09-20T09:27:02.364184Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="application/pdf"/>
+        <bookmark:applications>
+          <bookmark:application name="Firefox" exec="&apos;firefox_firefox %u&apos;" modified="2025-09-20T09:27:02.364186Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/jyee/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C/git-2.51.0.tar.gz" added="2025-09-21T06:49:18.782983Z" modified="2025-09-21T06:49:18.782997Z" visited="2025-09-21T06:49:18.782986Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="application/x-compressed-tar"/>
+        <bookmark:applications>
+          <bookmark:application name="Firefox" exec="&apos;firefox_firefox %u&apos;" modified="2025-09-21T06:49:18.782991Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+</xbel>
